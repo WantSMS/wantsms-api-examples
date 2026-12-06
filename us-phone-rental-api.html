@@ -14,7 +14,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="https://wantsms.com/img/logo.png" alt="" width="32" height="32">
         <span>WantSMS</span>
         <span class="brand-section">API quickstarts</span>
@@ -26,7 +26,7 @@
     <aside class="sidebar">
       <nav class="guide-nav" aria-label="Quickstarts">
         <p class="nav-heading">Developers</p>
-        <a href="index.html">Overview</a>
+        <a href="./">Overview</a>
         <a href="us-temporary-phone-number-api.html">US temporary numbers</a>
         <a href="us-phone-rental-api.html" aria-current="page">US phone rentals</a>
       </nav>
@@ -70,7 +70,7 @@ export WANTSMS_BASE_URL='https://wantsms.com/api/public/v1'</code></pre>
       </section>
       <section class="section" id="area-codes" aria-labelledby="area-title">
         <h2 id="area-title">2. Find an optional US area code</h2>
-        <p>Use the US rental catalog for both standard and renewable rentals. Specify an exact <code>area_code</code> from the response, or omit it from pricing and reserve when you do not need a specific area code.</p>
+        <p>The US rental area-code lookup works for both standard and renewable rentals. Specify an exact <code>area_code</code> from the response, or omit it from pricing and reserve when you do not need a specific area code.</p>
         <div class="snippet">
           <div class="snippet-heading">List rental area codes</div>
           <pre tabindex="0" aria-label="List rental area codes"><code>curl -sS -G "$WANTSMS_BASE_URL/rentals/us/area-codes.php" \
