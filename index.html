@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WantSMS API Quickstarts | US Temporary Numbers and Rentals</title>
+  <meta name="description" content="Start with the WantSMS US Temporary Phone Number API or US Phone Rental API. Find cURL examples for pricing, optional US area codes, and receiving SMS.">
+  <link rel="canonical" href="https://wantsms.github.io/wantsms-api-examples/">
+  <link rel="icon" href="https://wantsms.com/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://wantsms.com/img/logo.png" alt="" width="32" height="32">
+        <span>WantSMS</span>
+        <span class="brand-section">API quickstarts</span>
+      </a>
+      <a class="reference-link" href="https://wantsms.com/api-docs/">API reference <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <aside class="sidebar">
+      <nav class="guide-nav" aria-label="Quickstarts">
+        <p class="nav-heading">Developers</p>
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="us-temporary-phone-number-api.html">US temporary numbers</a>
+        <a href="us-phone-rental-api.html">US phone rentals</a>
+      </nav>
+    </aside>
+    <main class="doc" id="main" tabindex="-1">
+      <header class="page-heading">
+        <p class="eyebrow">API v1 / Getting started</p>
+        <h1>WantSMS API quickstarts</h1>
+        <p class="intro">Request a temporary US number for SMS verification or rent a US number to receive messages over a set period.</p>
+      </header>
+      <section class="section" aria-labelledby="choose">
+        <h2 id="choose">Choose an API</h2>
+        <ul class="guide-list">
+          <li>
+            <a class="guide-link" href="us-temporary-phone-number-api.html">
+              <span class="guide-icon verification" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+              </span>
+              <span><strong>US Temporary Phone Number API</strong><span class="guide-description">Zone 3. Request a short-lived number and receive an SMS verification code.</span></span>
+              <span class="arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-link" href="us-phone-rental-api.html">
+              <span class="guide-icon rentals" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+              </span>
+              <span><strong>US Phone Rental API</strong><span class="guide-description">Reserve a standard or renewable US rental and read its incoming SMS.</span></span>
+              <span class="arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+        </ul>
+        <p>Both APIs support optional US area-code selection. Use the area-code catalog for the product you choose and include the same selection when checking the price and reserving.</p>
+      </section>
+      <section class="section" id="authentication" aria-labelledby="auth-title">
+        <h2 id="auth-title">Authenticate from your server</h2>
+        <p>Create a <a href="https://wantsms.com/dashboard/account/api-keys/">WantSMS API key</a> with the scopes needed for your guide. The examples use a Bash-compatible shell and cURL. Set these variables before running a request:</p>
+        <div class="snippet">
+          <div class="snippet-heading">Shell setup</div>
+          <pre tabindex="0" aria-label="Shell setup"><code>export WANTSMS_API_KEY='your_api_key_here'
+export WANTSMS_BASE_URL='https://wantsms.com/api/public/v1'</code></pre>
+        </div>
+        <p>Keep your API key on your server. Do not put it in a public repository, browser code, or public logs. Start with a read request before making a reservation.</p>
+      </section>
+      <footer class="doc-footer">
+        <a href="https://wantsms.com/api-docs/#authentication">Authentication reference</a>
+        <a href="https://wantsms.com/api-docs/#errors">API errors</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

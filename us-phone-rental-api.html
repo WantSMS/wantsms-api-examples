@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Phone Rental API with Area Code Selection | WantSMS</title>
+  <meta name="description" content="Rent a US phone number through the WantSMS API. See cURL examples for standard and renewable rentals, optional US area-code selection, and reading incoming SMS.">
+  <link rel="canonical" href="https://wantsms.github.io/wantsms-api-examples/us-phone-rental-api.html">
+  <link rel="icon" href="https://wantsms.com/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://wantsms.com/img/logo.png" alt="" width="32" height="32">
+        <span>WantSMS</span>
+        <span class="brand-section">API quickstarts</span>
+      </a>
+      <a class="reference-link" href="https://wantsms.com/api-docs/us-rentals/">API reference <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <aside class="sidebar">
+      <nav class="guide-nav" aria-label="Quickstarts">
+        <p class="nav-heading">Developers</p>
+        <a href="index.html">Overview</a>
+        <a href="us-temporary-phone-number-api.html">US temporary numbers</a>
+        <a href="us-phone-rental-api.html" aria-current="page">US phone rentals</a>
+      </nav>
+    </aside>
+    <main class="doc" id="main" tabindex="-1">
+      <header class="page-heading">
+        <p class="eyebrow">API v1 / US number rentals</p>
+        <h1>US Phone Rental API</h1>
+        <p class="intro">Rent a US phone number to receive SMS over a set period. Choose a standard or renewable rental, with optional US area-code selection.</p>
+      </header>
+      <nav class="section-links" aria-label="On this page">
+        <a href="#choose-term">Choose a term</a>
+        <a href="#area-codes">Area codes</a>
+        <a href="#price">Check price</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#receive-sms">Read messages</a>
+      </nav>
+      <section class="section" id="choose-term" aria-labelledby="term-title">
+        <h2 id="term-title">1. Choose a rental type</h2>
+        <p>WantSMS offers SIM-based, non-VoIP US rentals. Use standard rentals for a fixed term, or a renewable rental when you intend to keep the number beyond the first term.</p>
+        <dl class="choices">
+          <div><dt>Standard</dt><dd>Rent for a supported term such as <code>sevenDay</code>. Check the reference for eligible extensions.</dd></div>
+          <div><dt>Renewable</dt><dd>Start with <code>thirtyDay</code>, <code>ninetyDay</code>, or <code>oneYear</code>. Renew before expiry for the same term.</dd></div>
+        </dl>
+        <p>Use <code>rentals:read</code> for catalogs, pricing, and messages, and <code>rentals:write</code> to reserve a number. The examples use the standard rental paths. For renewable rentals, use the matching <a href="https://wantsms.com/api-docs/us-rentals/#renewable">renewable endpoints</a> and duration.</p>
+        <details class="setup">
+          <summary>Shell setup</summary>
+          <div class="snippet">
+            <div class="snippet-heading">Shell setup</div>
+            <pre tabindex="0" aria-label="Shell setup"><code>export WANTSMS_API_KEY='your_api_key_here'
+export WANTSMS_BASE_URL='https://wantsms.com/api/public/v1'</code></pre>
+          </div>
+        </details>
+        <p>Pick a service from the rental catalog. The next steps show <code>airbnb</code> as an example; use the exact <code>name</code> from your response.</p>
+        <div class="snippet">
+          <div class="snippet-heading">List standard rental services</div>
+          <pre tabindex="0" aria-label="List standard rental services"><code>curl -sS -G "$WANTSMS_BASE_URL/rentals/us/standard/services.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'limit=10'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="area-codes" aria-labelledby="area-title">
+        <h2 id="area-title">2. Find an optional US area code</h2>
+        <p>Use the US rental catalog for both standard and renewable rentals. Specify an exact <code>area_code</code> from the response, or omit it from pricing and reserve when you do not need a specific area code.</p>
+        <div class="snippet">
+          <div class="snippet-heading">List rental area codes</div>
+          <pre tabindex="0" aria-label="List rental area codes"><code>curl -sS -G "$WANTSMS_BASE_URL/rentals/us/area-codes.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'q=726'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="price" aria-labelledby="price-title">
+        <h2 id="price-title">3. Check the rental price</h2>
+        <p>Quote your service, duration, capability and optional area code. Review <code>sell_price_usd</code> before placing the rental.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Price a seven-day standard rental</div>
+          <pre tabindex="0" aria-label="Price a seven-day standard rental"><code>curl -sS -G "$WANTSMS_BASE_URL/rentals/us/standard/pricing.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'service_name=airbnb' \
+  --data-urlencode 'duration=sevenDay' \
+  --data-urlencode 'capability=sms' \
+  --data-urlencode 'area_code=726'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="reserve" aria-labelledby="reserve-title">
+        <h2 id="reserve-title">4. Reserve the US rental</h2>
+        <p class="notice"><strong>Live purchase:</strong> A successful reservation deducts the rental price from your credits. Use the same options you priced.</p>
+        <p>Save <code>rental.id</code> for later requests. Use <code>rental.phone_number</code> for incoming SMS and <code>rental.ends_at</code> to track the rental period.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Reserve a standard rental</div>
+          <pre tabindex="0" aria-label="Reserve a standard rental"><code>curl -sS "$WANTSMS_BASE_URL/rentals/us/standard/reserve.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "service_name": "airbnb",
+    "duration": "sevenDay",
+    "capability": "sms",
+    "area_code": "726"
+  }'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="receive-sms" aria-labelledby="receive-title">
+        <h2 id="receive-title">5. Read incoming SMS</h2>
+        <p>Use the <code>rental.id</code> you saved, not the phone number. The same endpoint reads messages for both standard and renewable rentals. Read <code>items</code> for the latest messages.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Read SMS for a rental ID</div>
+          <pre tabindex="0" aria-label="Read SMS for a rental ID"><code>curl -sS -G "$WANTSMS_BASE_URL/rentals/us/sms.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'id=456'</code></pre>
+        </div>
+        <p>Replace <code>456</code> with your rental ID. Keep incoming SMS and extracted codes out of logs.</p>
+      </section>
+      <footer class="doc-footer">
+        <a href="https://wantsms.com/api-docs/us-rentals/">US rentals endpoint reference</a>
+        <a href="https://wantsms.com/api-docs/#errors">API errors</a>
+        <a href="us-temporary-phone-number-api.html">US Temporary Phone Number API</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Temporary Phone Number API for SMS Verification | WantSMS</title>
+  <meta name="description" content="Use the WantSMS US Temporary Phone Number API for SMS verification. Find cURL examples for Zone 3, optional US area codes, pricing, and receiving codes.">
+  <link rel="canonical" href="https://wantsms.github.io/wantsms-api-examples/us-temporary-phone-number-api.html">
+  <link rel="icon" href="https://wantsms.com/img/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://wantsms.com/img/logo.png" alt="" width="32" height="32">
+        <span>WantSMS</span>
+        <span class="brand-section">API quickstarts</span>
+      </a>
+      <a class="reference-link" href="https://wantsms.com/api-docs/sms-verification/zone-3/">API reference <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <aside class="sidebar">
+      <nav class="guide-nav" aria-label="Quickstarts">
+        <p class="nav-heading">Developers</p>
+        <a href="index.html">Overview</a>
+        <a href="us-temporary-phone-number-api.html" aria-current="page">US temporary numbers</a>
+        <a href="us-phone-rental-api.html">US phone rentals</a>
+      </nav>
+    </aside>
+    <main class="doc" id="main" tabindex="-1">
+      <header class="page-heading">
+        <p class="eyebrow">API v1 / SMS verification / Zone 3</p>
+        <h1>US Temporary Phone Number API</h1>
+        <p class="intro">Request a temporary US phone number to receive SMS verification codes for any website or app that accepts the number. Choose an available US area code when needed.</p>
+      </header>
+      <nav class="section-links" aria-label="On this page">
+        <a href="#catalog">List services</a>
+        <a href="#area-codes">Area codes</a>
+        <a href="#price">Check price</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#receive-sms">Receive SMS</a>
+      </nav>
+      <section class="section" aria-labelledby="setup">
+        <h2 id="setup">Before you start</h2>
+        <p>WantSMS offers SIM-based, non-VoIP US numbers for phone verification. Check the service catalog first: availability and acceptance can vary. Use this API to <em>receive</em> an SMS verification code, not to send one.</p>
+        <p>Use an <a href="https://wantsms.com/dashboard/account/api-keys/">API key</a> with <code>sms:read</code> for catalog and pricing requests, and <code>sms:write</code> to reserve a number or check for the SMS.</p>
+        <details class="setup">
+          <summary>Shell setup</summary>
+          <div class="snippet">
+            <div class="snippet-heading">Shell setup</div>
+            <pre tabindex="0" aria-label="Shell setup"><code>export WANTSMS_API_KEY='your_api_key_here'
+export WANTSMS_BASE_URL='https://wantsms.com/api/public/v1'</code></pre>
+          </div>
+        </details>
+      </section>
+      <section class="section" id="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">1. List services</h2>
+        <p>Use the exact <code>name</code> and <code>capability</code> from the catalog as <code>service_name</code> and <code>capability</code> in the next steps. The sample uses <code>airbnb</code> and <code>sms</code>. Replace them with an active combination from your response.</p>
+        <div class="snippet">
+          <div class="snippet-heading">List Zone 3 services</div>
+          <pre tabindex="0" aria-label="List Zone 3 services"><code>curl -sS -G "$WANTSMS_BASE_URL/sms-verification/zone3/services.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'limit=10'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="area-codes" aria-labelledby="area-title">
+        <h2 id="area-title">2. Look up an optional area code</h2>
+        <p>Search the Zone 3 catalog by area code or state. Use an exact <code>area_code</code> value from the response, or omit it when any US area code is acceptable. Selecting one can change the price.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Find a US area code</div>
+          <pre tabindex="0" aria-label="Find a US area code"><code>curl -sS -G "$WANTSMS_BASE_URL/sms-verification/zone3/area-codes.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'q=202'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="price" aria-labelledby="price-title">
+        <h2 id="price-title">3. Check the price</h2>
+        <p>Read <code>sell_price_usd</code> before reserving. Quote the same service, capability, and optional area code that you plan to reserve. The reserve endpoint checks the current price again.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Get the current price</div>
+          <pre tabindex="0" aria-label="Get the current price"><code>curl -sS -G "$WANTSMS_BASE_URL/sms-verification/zone3/pricing.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  --data-urlencode 'service_name=airbnb' \
+  --data-urlencode 'capability=sms' \
+  --data-urlencode 'area_code=202'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="reserve" aria-labelledby="reserve-title">
+        <h2 id="reserve-title">4. Reserve a temporary US number</h2>
+        <p class="notice"><strong>Live request:</strong> Running this command with a real key creates a reservation. Review the current price and available credits first.</p>
+        <p>Use <code>verification.phone_number</code> for your verification and save <code>verification.id</code> for the next request. Check <code>verification.expires_in_seconds</code> before requesting the code.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Reserve a Zone 3 number</div>
+          <pre tabindex="0" aria-label="Reserve a Zone 3 number"><code>curl -sS "$WANTSMS_BASE_URL/sms-verification/zone3/reserve.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{"service_name":"airbnb","capability":"sms","area_code":"202"}'</code></pre>
+        </div>
+      </section>
+      <section class="section" id="receive-sms" aria-labelledby="receive-title">
+        <h2 id="receive-title">5. Receive the SMS verification code</h2>
+        <p>Replace the sample <code>id</code> below with your own <code>verification.id</code>. Read <code>verification.code</code> or <code>verification.message</code> when the status is <code>Completed</code> and <code>payment_status</code> is <code>charged</code>.</p>
+        <div class="snippet">
+          <div class="snippet-heading">Check an existing verification</div>
+          <pre tabindex="0" aria-label="Check an existing verification"><code>curl -sS "$WANTSMS_BASE_URL/sms-verification/poll.php" \
+  -H "Authorization: Bearer $WANTSMS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{"id":8453}'</code></pre>
+        </div>
+        <p>While the session is pending, poll every 3 to 5 seconds within the <a href="https://wantsms.com/api-docs/sms-verification/zone-3/#limits">published limits</a>. Stop when it completes, expires, is cancelled, or is reported. Do not save verification codes to application logs.</p>
+      </section>
+      <footer class="doc-footer">
+        <a href="https://wantsms.com/api-docs/sms-verification/zone-3/">Zone 3 endpoint reference</a>
+        <a href="https://wantsms.com/api-docs/sms-verification/sessions/">SMS session reference</a>
+        <a href="us-phone-rental-api.html">US Phone Rental API</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
